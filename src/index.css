@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand: #4357c7;
+  --color-brand-soft: #e0e7ff;
+  --color-brand-tint: #f1f4ff;
+  --color-lavender: #7869e8;
+  --color-ice: #b9c9ff;
+  --color-midnight: #17182c;
+
+  --color-ink: #17182c;
+  --color-ink-soft: #434766;
+  --color-ink-muted: #6c7293;
+  --color-surface: #ecefff;
+  --color-surface-card: #f8f9ff;
+  --color-surface-subtle: #f0f2fc;
+  --color-surface-border: rgba(23, 24, 44, 0.09);
+  --color-frame: #090a14;
+  --color-nav-bg: #090a14;
+  --color-nav-text: #a1a8c4;
+  --color-nav-active: #ffffff;
+  --color-glass-bg: rgba(255, 255, 255, 0.16);
+  --color-glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --color-glass-border: rgba(255, 255, 255, 0.34);
+  --color-glass-highlight: rgba(255, 255, 255, 0.52);
+  --backdrop-bg:
+    radial-gradient(ellipse 75% 65% at 15% 15%, #c5d1ff 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 85% 20%, #d2cbff 0%, transparent 62%),
+    linear-gradient(145deg, #dce3ff 0%, #c6cfff 48%, #d7d2ff 100%);
+}
+
+.dark {
+  --color-brand: #7869e8;
+  --color-brand-soft: rgba(120, 105, 232, 0.22);
+  --color-brand-tint: rgba(67, 87, 199, 0.14);
+
+  --color-ink: #f4f6ff;
+  --color-ink-soft: #bcc4e2;
+  --color-ink-muted: #8892b6;
+  --color-surface: #0e1020;
+  --color-surface-card: rgba(23, 24, 44, 0.88);
+  --color-surface-subtle: rgba(31, 34, 62, 0.78);
+  --color-surface-border: rgba(185, 201, 255, 0.13);
+  --color-frame: #06070f;
+  --color-nav-bg: #070812;
+  --color-nav-text: #8f98bc;
+  --color-nav-active: #ffffff;
+  --color-glass-bg: rgba(23, 24, 44, 0.44);
+  --color-glass-bg-strong: rgba(19, 21, 40, 0.92);
+  --color-glass-border: rgba(185, 201, 255, 0.22);
+  --color-glass-highlight: rgba(255, 255, 255, 0.2);
+  --backdrop-bg:
+    radial-gradient(ellipse 70% 60% at 15% 15%, rgba(67, 87, 199, 0.34) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 25%, rgba(120, 105, 232, 0.28) 0%, transparent 62%),
+    linear-gradient(155deg, #0b0d1b 0%, #141730 55%, #090b17 100%);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Sora', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    background: var(--backdrop-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(120, 105, 232, 0.3);
+    color: inherit;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #b9c9ff;
+    outline-offset: 2px;
+  }
+}
+
+/* Mindverse Liquid Glass Utilities */
+.glass-surface {
+  position: relative;
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-glass-border);
+  box-shadow:
+    0 14px 40px rgba(23, 24, 44, 0.2),
+    inset 0 1px 0 var(--color-glass-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.glass-surface-strong {
+  position: relative;
+  background: var(--color-glass-bg-strong);
+  border: 1px solid var(--color-glass-border);
+  box-shadow:
+    0 20px 52px rgba(23, 24, 44, 0.2),
+    inset 0 1px 0 var(--color-glass-highlight);
+  overflow: hidden;
+}
+
+@supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+  .glass-surface {
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+  }
+
+  .glass-surface-strong {
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+  }
+}
+
+@supports not ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+  .glass-surface {
+    background: rgba(34, 38, 78, 0.9);
+  }
+  .glass-surface-strong {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .dark .glass-surface-strong {
+    background: rgba(23, 24, 44, 0.96);
+  }
+}
+
+/* Refined Apple Vision Pro border ring */
+.glass-gradient-ring {
+  position: relative;
+}
+.glass-gradient-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.62),
+    rgba(185, 201, 255, 0.16) 45%,
+    rgba(120, 105, 232, 0.34)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Mindverse gradient word styling */
+.text-mindverse-gradient {
+  background: linear-gradient(125deg, #ffffff 0%, #b9c9ff 48%, #c9c0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle atmospheric streaks behind the bento shell */
+.aurora-streaks {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 18% 18%, rgba(120, 105, 232, 0.42), transparent 70%),
+    radial-gradient(ellipse 64% 52% at 84% 26%, rgba(67, 87, 199, 0.46), transparent 72%),
+    radial-gradient(ellipse 58% 46% at 52% 88%, rgba(185, 201, 255, 0.36), transparent 70%);
+}
+
+/* Full-bleed edge-to-edge layout container */
+.bento-shell {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* KaTeX typography harmony */
+.katex {
+  font-size: 1.05em;
+  color: inherit;
+}
+.katex-display {
+  margin: 0.4em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 105, 232, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 105, 232, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
